@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pausas Activas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Doto', sans-serif;
+      background: #0a0a0a;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+    .container {
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 30px;
+      width: 350px;
+      box-shadow: 0 0 30px rgba(255, 165, 0, 0.2);
+      text-align: center;
+      border: 1px solid #333;
+    }
+    h1 {
+      color: #ff8c00;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+    .timer {
+      font-size: 4rem;
+      font-weight: 900;
+      color: #ff8c00;
+      margin: 20px 0;
+      text-shadow: 0 0 20px rgba(255, 165, 0, 0.5);
+    }
+    .btn {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: 'Doto', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff8c00 0%, #ff4500 100%);
+      color: #0a0a0a;
+    }
+    .btn-secondary {
+      background: #333;
+      color: #ff8c00;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(255, 140, 0, 0.4);
+    }
+    .hidden {
+      display: none;
+    }
+    .pause-panel {
+      background: #222;
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 20px;
+      border: 1px solid #444;
+    }
+    .pause-panel h2 {
+      color: #ff8c00;
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+    .pause-panel p {
+      color: #aaa;
+      margin-bottom: 15px;
+    }
+    .water-reminder {
+      background: linear-gradient(135deg, rgba(255, 165, 0, 0.2) 0%, rgba(255, 69, 0, 0.2) 100%);
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+      color: #ff8c00;
+      font-weight: bold;
+      border: 1px solid #ff8c00;
+    }
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #444;
+      border-radius: 10px;
+      resize: none;
+      height: 100px;
+      font-family: 'Karla', sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: #ff8c00;
+    }
+    .stats {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #888;
+    }
+    .exercises-section {
+      text-align: left;
+      margin-top: 15px;
+    }
+    .exercises-section h3 {
+      color: #ff8c00;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+    .exercise-item {
+      background: #1a1a1a;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    .exercise-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      color: #ccc;
+      font-size: 0.85rem;
+      font-family: 'Karla', sans-serif;
+    }
+    .exercise-item input[type="checkbox"] {
+      accent-color: #ff8c00;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .notes-section {
+      text-align: left;
+      margin-top: 15px;
+    }
+    .notes-section h3 {
+      color: #ff8c00;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+    .notes-section textarea {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #444;
+      border-radius: 10px;
+      resize: none;
+      height: 80px;
+      font-family: 'Karla', sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    .notes-section textarea:focus {
+      outline: none;
+      border-color: #ff8c00;
+    }
+    .notes-preview {
+      background: #1a1a1a;
+      border: 1px solid #444;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: left;
+      margin-top: 15px;
+      max-height: 200px;
+      overflow-y: auto;
+      font-family: 'Karla', sans-serif;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+    .notes-preview h4 {
+      color: #ff8c00;
+      margin-bottom: 10px;
+    }
+    .notes-preview pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .section-divider {
+      border: none;
+      border-top: 1px solid #444;
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Pausas Activas</h1>
+    
+    <div id="timer-view">
+      <div class="timer" id="timer-display">90:00</div>
+      <button class="btn btn-primary" id="start-btn">Iniciar Timer</button>
+      <div class="notes-section">
+        <h3>Notas rápidas:</h3>
+        <textarea id="quick-notes" placeholder="Anota ideas que no quieres olvidar..."></textarea>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    
+    <div id="pause-view" class="hidden">
+      <div class="pause-panel">
+        <h2>Hora de Pausar</h2>
+        <p>Has completado 90 minutos de trabajo.</p>
+        <div class="water-reminder">Recuerda beber agua 💧</div>
+        <div class="exercises-section">
+          <h3>Ejercicios sugeridos:</h3>
+          <div class="exercise-item">
+            <label><input type="checkbox"> Estiramiento de cuello y hombros</label>
+          </div>
+          <div class="exercise-item">
+            <label><input type="checkbox"> Elevación de rodillas</label>
+          </div>
+          <div class="exercise-item">
+            <label><input type="checkbox"> Rotación de tobillos</label>
+          </div>
+          <div class="exercise-item">
+            <label><input type="checkbox"> Respiración diafragmática</label>
+          </div>
+          <div class="exercise-item">
+            <label><input type="checkbox"> Estiramiento de espalda</label>
+          </div>
+        </div>
+        <hr class="section-divider">
+        <div class="notes-preview" id="notes-preview" style="display: none;">
+          <h4>Notas de la sesión:</h4>
+          <pre id="notes-content"></pre>
+        </div>
+        <textarea id="actividad" placeholder="¿En qué estuviste trabajando?"></textarea>
+        <button class="btn btn-primary" id="guardar-btn">Guardar y Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let timeLeft = 90 * 60;
+    let timerInterval = null;
+    let isRunning = false;
+
+    const timerDisplay = document.getElementById('timer-display');
+    const startBtn = document.getElementById('start-btn');
+    const timerView = document.getElementById('timer-view');
+    const pauseView = document.getElementById('pause-view');
+    const actividadInput = document.getElementById('actividad');
+    const guardarBtn = document.getElementById('guardar-btn');
+    const statsDiv = document.getElementById('stats');
+    const quickNotes = document.getElementById('quick-notes');
+    const notesPreview = document.getElementById('notes-preview');
+    const notesContent = document.getElementById('notes-content');
+
+    async function loadStats() {
+      const stats = await window.electronAPI.obtenerEstadisticas();
+      statsDiv.textContent = `Total de pausas registradas: ${stats.total}`;
+    }
+
+    function updateDisplay() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      timerDisplay.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      if (isRunning) {
+        clearInterval(timerInterval);
+        isRunning = false;
+        startBtn.textContent = 'Reanudar Timer';
+      } else {
+        isRunning = true;
+        startBtn.textContent = 'Pausar Timer';
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          updateDisplay();
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            isRunning = false;
+            showPauseView();
+          }
+        }, 1000);
+      }
+    }
+
+    function showPauseView() {
+      const notes = quickNotes.value.trim();
+      if (notes) {
+        notesContent.textContent = notes;
+        notesPreview.style.display = 'block';
+      }
+      timerView.classList.add('hidden');
+      pauseView.classList.remove('hidden');
+      window.electronAPI.mostrarNotificacion();
+    }
+
+    async function guardarYPausar() {
+      const notes = quickNotes.value.trim();
+      await window.electronAPI.guardarPausa({
+        actividad: actividadInput.value || 'Sin especificar',
+        duracion: 90,
+        notas: notes || ''
+      });
+      timeLeft = 90 * 60;
+      updateDisplay();
+      actividadInput.value = '';
+      quickNotes.value = '';
+      notesPreview.style.display = 'none';
+      pauseView.classList.add('hidden');
+      timerView.classList.remove('hidden');
+      startBtn.textContent = 'Iniciar Timer';
+      await loadStats();
+    }
+
+    startBtn.addEventListener('click', startTimer);
+    guardarBtn.addEventListener('click', guardarYPausar);
+
+    loadStats();
+  </script>
+</body>
+</html>

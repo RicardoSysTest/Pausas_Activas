@@ -1,0 +1,19 @@
+{
+  "name": "22_pausaactivas",
+  "version": "1.0.0",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "App para gestionar pausas activas",
+  "devDependencies": {
+    "@electron/rebuild": "^4.0.4",
+    "electron": "^33.4.11"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.9.0"
+  }
+}
